@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young — Connect your TikTok account</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #ffffff; color: #111; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 64px 24px; text-align: center; }
+  .logo { width: 96px; height: 96px; border-radius: 22px; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 700; margin: 0 auto 24px; }
+  h1 { font-size: 28px; margin: 0 0 12px; }
+  p { color: #444; line-height: 1.6; }
+  .btn { display: inline-block; margin-top: 24px; background: #000; color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-size: 16px; font-weight: 600; }
+  .ok { background: #e8f7ee; border: 1px solid #9fd8b4; border-radius: 12px; padding: 16px; margin-top: 24px; word-break: break-all; }
+  .err { background: #fdecec; border: 1px solid #f2a9a9; border-radius: 12px; padding: 16px; margin-top: 24px; }
+  footer { margin-top: 48px; font-size: 13px; color: #888; }
+  footer a { color: #888; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">Y</div>
+  <h1>Young</h1>
+  <p>Young links your TikTok account to your personal AI assistant, so it can view your profile and videos and help you manage your content.</p>
+  <div id="content"></div>
+  <footer>
+    <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>
+  </footer>
+</div>
+<script>
+  var CLIENT_KEY = "sbawmhsdb8w043kb7h";
+  var REDIRECT_URI = "https://young-1st.github.io/young-app/";
+  var SCOPES = "user.info.basic,user.info.profile,user.info.stats,video.list";
+  var params = new URLSearchParams(window.location.search);
+  var box = document.getElementById("content");
+  if (params.get("error")) {
+    box.innerHTML = '<div class="err">Authorization was not completed: ' +
+      params.get("error") + (params.get("error_description") ? " — " + params.get("error_description") : "") + "</div>";
+  } else if (params.get("code")) {
+    box.innerHTML = '<div class="ok"><strong>Connected successfully.</strong><br>' +
+      "Your TikTok account has authorized Young. Authorization code received:<br><code>" +
+      params.get("code") + "</code></div>";
+  } else {
+    var authUrl = "https://www.tiktok.com/v2/auth/authorize/" +
+      "?client_key=" + encodeURIComponent(CLIENT_KEY) +
+      "&scope=" + encodeURIComponent(SCOPES) +
+      "&response_type=code" +
+      "&redirect_uri=" + encodeURIComponent(REDIRECT_URI) +
+      "&state=young-sandbox-demo";
+    box.innerHTML = '<a class="btn" href="' + authUrl + '">Log in with TikTok</a>';
+  }
+</script>
+</body>
+</html>
